@@ -1,0 +1,11 @@
+# Extracted payloads and dumps. NEVER commit live malware.
+samples/*
+!samples/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+
+# OS noise
+.DS_Store
+Thumbs.db
