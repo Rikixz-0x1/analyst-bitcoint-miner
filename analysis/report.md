@@ -126,6 +126,21 @@ Note the seven-year gap between payload build (2014) and loader build (2016): th
 ## 5. Execution Workflow
 
 This is the runtime chain, in order, with the addresses that prove it.
+Full diagrams of this flow are in [`workflow.md`](workflow.md):
+
+- **End-to-end chain** — entry to telemetry, including both C2 branches
+- **Beacon and command channel** — the 900-request loop as a sequence diagram
+- **FTP infection recursive walk** — the directory traversal and injection decision tree
+- **Stage address map** — every code routine mapped to the data table it reads
+- **Embedded payload** — resource to VMProtect miner
+
+```mermaid
+flowchart LR
+    A[Beacon] --> B[Deobfuscate] --> C[Parse args] --> D[Drop miner]
+    D --> E[Persist] --> F[Spread drives] --> G[Thread storm]
+    G --> H[FTP infect] -.-> A
+    H --> I[Telemetry]
+```
 
 ### Stage 0 — Entry and CRT init
 `0x401000` → mingw CRT startup → `__set_app_type`, `_setjmp`, thread-local setup → `0x414590` (`mainCRTStartup`) → calls `0x401E40` (application `main`, a `__main`-style wrapper) with `argc/argv`.

@@ -40,6 +40,8 @@ analysis/
   report.md          Full report: identity, structures, capability map,
                      stage-by-stage workflow with addresses, IOCs,
                      YARA, hunting guidance, analyst notes.
+  workflow.md        Five Mermaid diagrams: end-to-end chain, beacon
+                     sequence, FTP recursion, address map, payload.
   disassembly.txt    Annotated disassembly, grouped by stage.
                      Every API call and every string reference resolved.
 iocs/
